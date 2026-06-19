@@ -1,0 +1,20 @@
+version: '3.8'
+services:
+  sonarqube:
+    image: sonarqube:lts
+    ports:
+      - "9000:9000"
+    container_name: sonarqube_taller
+
+  jenkins:
+    image: jenkins/jenkins:lts
+    user: root 
+    ports:
+      - "8090:8080"
+    volumes:
+      - jenkins_data:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock 
+    container_name: jenkins_taller
+
+volumes:
+  jenkins_data:
